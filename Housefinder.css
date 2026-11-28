@@ -1,0 +1,163 @@
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    padding: 20px 5%;
+}
+
+/* PAGE HEADING */
+h1 {
+    text-align: center;
+    color: #183b56;
+    margin: 20px 0 30px;
+    font-size: 32px;
+}
+
+/* FILTER SECTION */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 20px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    margin-bottom: 35px;
+}
+
+.filters div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filters label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #183b56;
+}
+
+.filters input,
+.filters select {
+    width: 190px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #1677ff;
+}
+
+/* SEARCH BUTTON */
+#Search {
+    padding: 12px 25px;
+    background-color: Green;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#Search:hover {
+    background-color: #246b91;
+}
+
+/* APARTMENT GRID */
+#apartment-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+/* APARTMENT CARD */
+.apartment {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* CARD HOVER */
+.apartment:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* APARTMENT IMAGE */
+.apartment img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* CARD DETAILS */
+.apartment h3 {
+    font-size: 19px;
+    color: #183b56;
+    padding: 15px 15px 8px;
+}
+
+.apartment p {
+    font-size: 14px;
+    color: #666;
+    padding: 5px 15px;
+}
+
+/* PRICE */
+.apartment p:last-child {
+    color: #16834a;
+    font-size: 17px;
+    font-weight: bold;
+    padding-bottom: 18px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    #Search {
+        width: 100%;
+    }
+
+    #apartment-container {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    #apartment-container {
+        grid-template-columns: 1fr;
+    }
+}
