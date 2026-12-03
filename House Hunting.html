@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html>
-<head> 
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>House Finder</title>
-    <h1>HOUSE FINDER</h1>
     <link href="Housefinder.css" rel="stylesheet">
 </head>
-<form class="filters" action="/find">
-<div><label for="Estate">Estate</label>
+<body>
+<h1>HOUSE FINDER</h1>
+
+<form class="filters">
+<div>
+<label for="Estate">Estate</label>
 <input type="text" placeholder="Enter Estate" aria-label="Enter your Estate" id="Estate">
 <button id="Search">Search</button>
 </div>
 <div>
 <label for="Locations">Locations</label>
 <select id="Locations">
+<option>ALL</option>
 <option>JUJA</option>
 <option>KILIMANI</option>
 <option>RUAKA</option>
@@ -25,6 +31,7 @@
 <div>
 <label for="Bedrooms">Bedrooms</label>
 <select id="Bedrooms">
+<option>ALL</option>
 <option>Bedsitter</option>
 <option>1 Bedroom</option>
 <option>2 Bedrooms</option>
@@ -38,10 +45,14 @@
 <option>High to Low</option>
 </select>
 </div>
+<div>
+<button type="button" id="Reset">Reset Filters</button>
+</div>
 </form>
 
 <div id="apartment-container">
 </div>
 
 <script src="Househunting.js"></script>
+</body>
 </html>

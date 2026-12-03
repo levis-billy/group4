@@ -16,7 +16,7 @@ body {
 /* PAGE HEADING */
 h1 {
     text-align: center;
-    color: #183b56;
+    color: green;
     margin: 20px 0 30px;
     font-size: 32px;
 }
@@ -44,7 +44,7 @@ h1 {
 .filters label {
     font-weight: bold;
     font-size: 14px;
-    color: #183b56;
+    color: green;
 }
 
 .filters input,
@@ -76,7 +76,7 @@ h1 {
 }
 
 #Search:hover {
-    background-color: #246b91;
+    background-color: green;
 }
 
 /* APARTMENT GRID */
@@ -113,7 +113,7 @@ h1 {
 /* CARD DETAILS */
 .apartment h3 {
     font-size: 19px;
-    color: #183b56;
+    color: green;
     padding: 15px 15px 8px;
 }
 
@@ -129,6 +129,20 @@ h1 {
     font-size: 17px;
     font-weight: bold;
     padding-bottom: 18px;
+}
+#Reset {
+    padding: 12px 25px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+#Reset:hover {
+    background-color: green;
 }
 
 /* RESPONSIVE DESIGN */
