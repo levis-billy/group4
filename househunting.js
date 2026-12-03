@@ -1,10 +1,4 @@
-// =====================================================
-// House Finder - Househunting.js
-// Works with House_Hunting.html (IDs: Estate, Search, Locations,
-// Bedrooms, SortPrice, Reset, apartment-container)
-// =====================================================
 
-// ---------- 1. DATA ----------
 const apartments = [
   { id: 1, Estate: "Amber Court", location: "KITENGELA", bedrooms: "1 Bedroom", price: 14500, image: "images/ambercourt.jpeg" },
   { id: 2, Estate: "Sapphire Suites", location: "RUAKA", bedrooms: "Bedsitter", price: 11000, image: "images/sapphiresuites.jpeg" },
@@ -105,10 +99,8 @@ const apartments = [
   { id: 97, Estate: "Thika Road Suites", location: "JUJA", bedrooms: "1 Bedroom", price: 15500, image: "images/thikaroadsuites.jpeg" },
   { id: 98, Estate: "Platinum Plaza", location: "KILIMANI", bedrooms: "2 Bedrooms", price: 45500, image: "images/platinumplaza.jpeg" },
   { id: 99, Estate: "Evergreen Court", location: "JUJA", bedrooms: "1 Bedroom", price: 14000, image: "images/evergreencourt.jpeg" },
-  { id: 100, Estate: "Harmony Court", location: "KASARANI", bedrooms: "Bedsitter", price: 13000, image: "images/harmonycourt.jpeg" },
+  { id: 100, Estate: "Harmony Court", location: "KASARANI", bedrooms: "Bedsitter", price: 13000, image: "images/harmonycourt.jpeg"}
 ];
-
-// ---------- 2. GRAB THE PAGE ELEMENTS ----------
 const apartmentContainer = document.getElementById("apartment-container");
 const estateFilter = document.getElementById("Estate");
 const searchButton = document.getElementById("Search");
@@ -118,7 +110,7 @@ const priceFilter = document.getElementById("SortPrice");
 const resetButton = document.getElementById("Reset");
 const filtersForm = document.querySelector(".filters");
 
-// ---------- 3. DRAW THE APARTMENT CARDS ----------
+
 function displayApartments(list) {
   apartmentContainer.innerHTML = "";
 
@@ -141,15 +133,15 @@ function displayApartments(list) {
   });
 }
 
-// ---------- 4. FILTER + SORT ----------
+
 function filterApartments() {
-  let filtered = [...apartments]; // copy, so the original 100 stay untouched
+  let filtered = [...apartments]; 
 
   const location = locationFilter.value;
   const bedrooms = bedroomFilter.value;
   const estate = estateFilter.value.trim().toLowerCase();
 
-  // "ALL" (or an empty value) means: don't filter on this field
+  
   if (location && location !== "ALL") {
     filtered = filtered.filter(a => a.location.trim() === location);
   }
@@ -171,26 +163,21 @@ function filterApartments() {
   displayApartments(filtered);
 }
 
-// ---------- 5. RESET ----------
+
 function resetFilters() {
   estateFilter.value = "";
-  locationFilter.selectedIndex = 0;  // ALL
-  bedroomFilter.selectedIndex = 0;   // ALL
-  priceFilter.selectedIndex = 0;     // Low to High
+  locationFilter.selectedIndex = 0;  
+  bedroomFilter.selectedIndex = 0;   
+  priceFilter.selectedIndex = 0;     
   filterApartments();
 }
 
-// ---------- 6. EVENTS ----------
-// Dropdowns update the list instantly
 locationFilter.addEventListener("change", filterApartments);
 bedroomFilter.addEventListener("change", filterApartments);
 priceFilter.addEventListener("change", filterApartments);
-
-// Estate box updates as you type
 estateFilter.addEventListener("input", filterApartments);
 
-// Search button (also runs when you press Enter in the estate box).
-// preventDefault stops the form from reloading the page.
+
 searchButton.addEventListener("click", event => {
   event.preventDefault();
   filterApartments();
@@ -204,8 +191,4 @@ if (filtersForm) {
 }
 
 resetButton.addEventListener("click", resetFilters);
-
-// ---------- 7. FIRST LOAD ----------
-// Runs the filter once so the list matches the dropdowns
-// (the sort box starts on "Low to High").
 filterApartments();
